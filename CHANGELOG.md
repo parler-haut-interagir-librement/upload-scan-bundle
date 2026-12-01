@@ -4,6 +4,38 @@ All notable changes to `phil/upload-scan-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-01
+
+### Changed
+
+- The development requirements accept `phil/media-bundle` 0.3, the minor version of its main branch and no earlier one,
+  so that the package installs on its own beside that bundle.
+- The development requirements ask for the latest minor of each dependency (`twig/twig` 3.31,
+  `easycorp/easyadmin-bundle` 5.10, `symfony/event-dispatcher-contracts` 3.8, `symfony/translation-contracts` 3.8).
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+- The development requirements take `easycorp/easyadmin-bundle` 5.10.4 or later, the release that fixes
+  GHSA-f7rw-7wx5-3c54: a link to a route, like the menu links of this bundle, passed its `routeParams` to the controller
+  of that route as arguments.
+- Requires `symfony/serializer`, `symfony/property-access` and `symfony/property-info` 8.2: the pages read their query
+  string with `#[MapQueryString]`, and need the Serializer of FrameworkBundle, on whenever `symfony/serializer` is
+  installed.
+- `QuarantinePurger` and `FilesystemQuarantine` given no clock read the global clock of `symfony/clock`, `Clock::get()`,
+  which `ClockSensitiveTrait::mockTime()` freezes in a test. Requires `symfony/clock` 8.2.
+
+### Fixed
+
+- The list of the quarantine read `?page=` into `PageQuery` with `#[MapQueryString]` and `skip_invalid_attributes`: a
+  value that is not a whole number (`?page=abc`, `?page[]=2`) shows the first page instead of answering 400, a page
+  below 1 the first, and a page above 100 000 the 100 000th, so that the offset of the query stays bounded.
+
+### Security
+
+- Requires `phil/upload-scan` 0.1.1-alpha, which reads an answer of clamd cut short, or a source stream that stalled, as
+  an error and no longer as clean; earlier versions are no longer accepted.
+- Conflicts with `easycorp/easyadmin-bundle` below 5.10.4, the release that fixes GHSA-f7rw-7wx5-3c54: an application
+  cannot install this bundle next to a vulnerable EasyAdmin, which stays optional.
+
 ## 0.1.2-alpha - 2026-11-20
 
 A quarantine that reaches `public/` through a symbolic link is refused like one
