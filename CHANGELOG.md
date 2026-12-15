@@ -6,6 +6,38 @@ All notable changes to `phil/upload-scan-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-15
+
+### Security
+
+- `UploadScanner::inspectContents()`, through which `ScanningMediaStorage` and `phil/document-import-bundle` scan the
+  bytes they keep, did not check the copy it scans: a buffer that could not be opened, or a write cut short, such as
+  a temporary file on a full disk, let the scanner read fewer bytes than the file kept. Such bytes are now refused,
+  whatever the policy for files not scanned, with the error result `The file could not be copied whole for the scan.`.
+  The new constructor argument `contentsBuffer` names the buffer, `php://temp` by default.
+- Refuses `easycorp/easyadmin-bundle` before 5.11.2 when it is installed: the security release of 2026-12-15 fixes the
+  advisories on the versions up to 5.11.1, among them custom actions and nested forms that bypass
+  `setEntityPermission()` or the `EA_ACCESS_ENTITY` voters, search, filters and sorting that read restricted fields, and
+  uploaded files saved under an executable or HTML extension. The 22 advisories of 2026-12-15, all fixed in 5.11.2:
+  `GHSA-6f79-wg5c-74vr` and `GHSA-cvr9-v475-4f6g` (high); `GHSA-3cr4-466w-9j8g`, `GHSA-3mpj-pg6f-9x92`,
+  `GHSA-56hr-3hgv-4vhj`, `GHSA-5gf3-4xf8-c4gv`, `GHSA-7cqh-6xmc-mc82`, `GHSA-7jxc-c45j-363w`, `GHSA-8g6j-953x-4wh6`,
+  `GHSA-8p36-cxcp-xg24`, `GHSA-f535-mffv-3hgr`, `GHSA-gv25-jrv5-cqj3`, `GHSA-hrrm-67rx-mcwv`, `GHSA-hv2m-4qpv-pj6g`,
+  `GHSA-qgg8-6wx2-m7vw`, `GHSA-rh3m-7xvp-gfxc`, `GHSA-w7f5-c3qg-37r8`, `GHSA-wp2c-2c4w-fhmv` and `GHSA-xhhj-2rrf-xx5c`
+  (moderate); `GHSA-2jh6-r7qp-8fg4`, `GHSA-3rf5-v82h-xgqv` and `GHSA-84qg-g3px-fp77` (low).
+- Requires `phil/upload-scan` 0.1.2-alpha, released beside this version with its security fixes (audits P-9, P-15);
+  earlier versions are no longer accepted.
+- An original of `phil/media-bundle` is scanned under the name it was sent under, `photo.php.jpg`, now that the media
+  library stores it under the extension of its detected type, `photo.bin`: `ScanningMediaStorage` implements the
+  library's `NamedMediaStorage`, so the antivirus, `FileInfected` and the record of the quarantine name the file the
+  user sent, the one an investigation looks for. The quarantined file itself is still named by random digits
+  ([ASVS 5.3.2](doc/asvs.md)).
+
+### Changed
+
+- Accepts `phil/monitoring-bundle` 0.4, the minor version its main branch opens, as well as 0.3.
+- Refuses `phil/media-bundle` before 0.6 when it is installed, the first version with `NamedMediaStorage`, which
+  `ScanningMediaStorage` implements; the development requirements ask for 0.6.
+
 ## 0.1.4-alpha - 2026-12-11
 
 ### Changed
