@@ -1,5 +1,7 @@
 # phil/upload-scan-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/upload-scan-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/upload-scan-bundle)
+
 **Uploads scanned by ClamAV before they are kept, infected files quarantined where nobody can download them.**
 
 phil/upload-scan-bundle puts `phil/upload-scan` into a Symfony application. The scanner — clamd, the fake scanner of
@@ -78,7 +80,7 @@ final class ManuscriptUpload
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2, `ext-sodium`, and a clamd the application can reach.
+PHP 8.5 or later, Symfony 8.2.2, `ext-sodium`, and a clamd the application can reach.
 
 ## Contributing
 

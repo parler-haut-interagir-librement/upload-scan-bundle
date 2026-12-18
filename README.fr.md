@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=074d1fc719064e7304895daa5ef3e23afebbd5511e29dad6fa20f09bd86fc060 -->
+<!-- phil-dev source-sha256=83d6bfb8341ca62c1ce33373e01bb16372fbece8a8d087465892eab8361ee258 -->
 # phil/upload-scan-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/upload-scan-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/upload-scan-bundle)
 
 **Des téléversements analysés par ClamAV avant d'être conservés, et des fichiers infectés mis en quarantaine là où
 personne ne peut les télécharger.**
@@ -81,7 +83,7 @@ final class ManuscriptUpload
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, Symfony 8.2, `ext-sodium`, et un clamd que l'application peut joindre.
+PHP 8.5 ou plus récent, Symfony 8.2.2, `ext-sodium`, et un clamd que l'application peut joindre.
 
 ## Contribuer
 
