@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b5e7bf70b13209c39ae0e432e8ae17034bc332392cdba39bd0682b40deaf6e2a -->
+<!-- phil-dev source-sha256=c5c3138a2c168266409b2747eafed7bb6337e362e5c68a45f2afc99d61decd44 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/upload-scan-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.3-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/media-bundle` 0.7 et `phil/monitoring-bundle` 0.5, les versions
+  mineures publiées le 2026-12-18, et aucune plus ancienne.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.2-alpha - 2026-12-18
 
