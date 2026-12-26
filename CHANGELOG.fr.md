@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c5c3138a2c168266409b2747eafed7bb6337e362e5c68a45f2afc99d61decd44 -->
+<!-- phil-dev source-sha256=1b06a9066f7737a0ae96a41235bc2b3b892fcaddb37b834d69eddddcb70830d3 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/upload-scan-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.4-alpha - 2026-12-26
+
+### Sécurité
+
+- Refuse `phil/media-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les versions
+  antérieures ne sont plus acceptées.
+- `FileInfected` et `FileFlagged` portaient tel quel le nom que l'expéditeur a donné : un saut de ligne forgeait une ligne
+  dans le journal d'un écouteur, et une marque de direction montrait `exe.png` pour un autre fichier. Le nom des
+  événements et de la quarantaine, la vôtre comprise, est maintenant en UTF-8 valide, sans caractère de contrôle ni de
+  formatage, 255 octets au plus. Exige `ext-mbstring`.
+
+### Modifié
+
+- La documentation demande ClamAV 1.5.5, ou 1.4.7 sur la ligne 1.4, les versions de sécurité du 2026-11-18, et dit
+  comment mettre à jour une image déjà téléchargée.
+- Les dépendances de développement acceptent `phil/monitoring-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.5.
 
 ## 0.2.3-alpha - 2026-12-22
 

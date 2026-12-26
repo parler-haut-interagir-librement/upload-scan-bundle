@@ -6,6 +6,24 @@ All notable changes to `phil/upload-scan-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.4-alpha - 2026-12-26
+
+### Security
+
+- Refuses `phil/media-bundle` before 0.8.0-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+- `FileInfected` and `FileFlagged` carried the name the sender gave as it came: a line feed forged a line in the log of a
+  listener, and a direction mark showed `exe.png` for another file. The name of the events and of the quarantine, one of
+  your own included, is now valid UTF-8 without control or formatting characters, 255 bytes at most. Requires
+  `ext-mbstring`.
+
+### Changed
+
+- The documentation asks for ClamAV 1.5.5, or 1.4.7 on the 1.4 line, the security releases of 2026-11-18, and says how
+  to update an image already downloaded.
+- The development requirements accept `phil/monitoring-bundle` 0.6, the minor version its main branch opens, as well as
+  0.5.
+
 ## 0.2.3-alpha - 2026-12-22
 
 ### Changed
